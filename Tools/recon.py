@@ -23,14 +23,14 @@ def port_scan():
     print(f"Scanning {ip}...")
     count = 0
     for port in range(start, end + 1):
-        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
-            sock.settimeout(1)
-            if sock.connect_ex((ip, port)) == 0:
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock: 
+            sock.settimeout(1) # wait at most 1 second
+            if sock.connect_ex((ip, port)) == 0: # 0 means it connected
                 print(f"Port {port} is open")
                 count += 1
-    print(f"Done. {count} open port(s).")
+    print(f"Done. {count} open port(s).") # show total
 
 def nmap_scan():
     ip = get_target()
     start, end = get_port()
-    subprocess.run(["nmap", "-sV", "-p", f"{start}-{end}", ip], timeout=300)
+    subprocess.run(["nmap", "-sV", "-p", f"{start}-{end}", ip], timeout=300) # detect service versions

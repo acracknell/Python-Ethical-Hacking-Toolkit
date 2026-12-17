@@ -9,11 +9,11 @@ def capture():
 
     print("Capturing(30 seconds at most)...")
     try:
-        packets = sniff(iface=interface, count=count, timeout=30)
+        packets = sniff(iface=interface, count=count, timeout=30) # captures packets with a timeout of 30 seconds
     except PermissionError:
         raise PermissionError("Run: sudo python3 toolkit.py")
-    protocols = Counter()
-    sources = Counter()
+    protocols = Counter() # totals per protocol
+    sources = Counter() # totals per source
     for packet in packets:
         if packet.haslayer(TCP):
             protocols["TCP"] += 1
@@ -23,8 +23,8 @@ def capture():
             protocols["ICMP"] += 1
         else:
             protocols["Other"] += 1
-        if packet.haslayer(IP):
-            sources[packet[IP].src] += 1
+        if packet.haslayer(IP): # checks for IPv4 layer
+            sources[packet[IP].src] += 1 #adds to the count if yes
     print(f"Captured {len(packets)} packet(s)")
     for name, total in protocols.items():
         print(f"    {name}: {total}")

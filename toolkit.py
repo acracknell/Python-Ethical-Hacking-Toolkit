@@ -12,7 +12,7 @@ TOOLS = {
 while True:
     print("\n=== Ethical Hacking Toolkit ===")
     for number, (name, function) in TOOLS.items():
-        print(f"{number}. {name}")
+        print(f"{number}. {name}") # Goes through each menu option and prints them
     print("0. Exit")
     choice = input("Choose: ")
 
@@ -24,6 +24,6 @@ while True:
         continue
 
     try:
-        TOOLS[choice][1]()
+        TOOLS[choice][1]() # calls chosen function
     except Exception as error:
-        print(f"Error: {error}")
+        print(f"Error: {error}") # catch and print any errors
